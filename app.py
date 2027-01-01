@@ -329,7 +329,11 @@ def execute_job_thread(job_id, order):
                     fp = os.path.join(DL_DIR, f"ai_img_{uid}_{idx}.jpg")
                     im = Image.new("RGB", (720, 1280), (12, 16, 32))
                     d = ImageDraw.Draw(im)
-                    d.ellipse([160, 440, 560, 840], outline=(99, 102, 241), width=8)
+                    for r_i, col_i in enumerate([(99,102,241), (236,72,153), (56,189,248)]):
+                        d.ellipse([140+r_i*35, 360+r_i*35, 580-r_i*35, 800-r_i*35], outline=col_i, width=6)
+                    d.rounded_rectangle([60, 860, 660, 1060], radius=24, fill=(18, 24, 48), outline=(99, 102, 241), width=4)
+                    d.text((210, 920), "NEXACREW AI STUDIO", fill=(255, 255, 255))
+                    d.text((225, 980), "20-AI SUPER ENGINE", fill=(56, 189, 248))
                     im.save(fp)
                     img_files.append(fp)
                     
