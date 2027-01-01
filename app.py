@@ -282,7 +282,7 @@ Connected Apps: {apps_ctx}
 
 Write ONE complete, ultra-fast, bug-free Python script that executes the entire request and saves the final file in {DL_DIR} (using os.path.expanduser('~/storage/downloads')).
 SPEED & QUALITY RULES:
-1. VIDEOS (2D/3D): Generate Bengali voiceover via edge-tts ('bn-BD-PradeepNeural' or 'bn-BD-NabanitaNeural'), detect exact audio duration, draw clean anti-aliased PIL frames at 20 fps (1280x720 or 720x1280) with smooth motion & character expressions, and compile via subprocess ffmpeg using '-c:v libx264 -preset ultrafast -crf 24 -pix_fmt yuv420p -c:a aac -shortest'.
+1. VIDEOS (2D/3D): Generate Bengali voiceover via edge-tts ('bn-BD-NabanitaNeural' or 'bn-BD-PradeepNeural') into audio.mp3. Create 3 to 5 crisp, colorful PIL slide images (720x1280, PNG) with large bold titles and graphics (never draw 300+ frames in Python loop to save RAM!). Compile those PNG slides with audio.mp3 using ONE fast ffmpeg command: 'ffmpeg -y -loop 1 -t 4 -i s1.png -loop 1 -t 4 -i s2.png -loop 1 -t 4 -i s3.png -i audio.mp3 -filter_complex "[0:v][1:v][2:v]concat=n=3:v=1:a=0,format=yuv420p[v]" -map "[v]" -map 3:a -c:v libx264 -preset ultrafast -crf 25 -c:a aac -shortest output.mp4'.
 2. GAMES & APPS: Build a complete, playable single-file HTML5/CSS3/JS app or game (.html) with mobile touch controls & score tracking.
 3. SOCIAL DOWNLOADS: Use 'yt-dlp -f best -o "~/storage/downloads/vid_%(id)s.%(ext)s" <URL>' if a video link is given.
 4. Print the exact saved filename at the end. Output ONLY valid Python code inside ```python ... ```.""")
