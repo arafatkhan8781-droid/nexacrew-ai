@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from flask import Flask, request, session, redirect, render_template_string, abort, send_from_directory, jsonify
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "nexacrew_super_secret_2027")
 app.secret_key = "b59dba20198378ca2cf68e0493ed2b6035f5e8ad482ecd3d9472349d95b96110"
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', PERMANENT_SESSION_LIFETIME=timedelta(days=30))
 
@@ -1810,6 +1811,7 @@ def change_password():
         conn.close()
     return redirect("/")
 
+init_db()
 if __name__ == "__main__":
     print("NexaCrew AI Ultra-Premium V2.0 is LIVE! Open Chrome: http://127.0.0.1:5000")
     port = int(os.environ.get("PORT", 5000))
