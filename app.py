@@ -1,7 +1,10 @@
 import os, shutil
 try:
     import imageio_ffmpeg
-    os.environ["PATH"] += os.pathsep + os.path.dirname(imageio_ffmpeg.get_ffmpeg_exe())
+    _exe = imageio_ffmpeg.get_ffmpeg_exe()
+    os.makedirs("/tmp/bin", exist_ok=True)
+    if not os.path.exists("/tmp/bin/ffmpeg"): shutil.copy(_exe, "/tmp/bin/ffmpeg"); os.chmod("/tmp/bin/ffmpeg", 0o755)
+    os.environ["PATH"] = "/tmp/bin:" + os.environ.get("PATH", "")
 except Exception:
     pass
 import zipfile
