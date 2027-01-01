@@ -15,6 +15,7 @@ MODEL = "openrouter/free"
 DB_FILE = "nexacrew.db"
 DL_DIR = os.path.join(os.getcwd(), "generated_files")
 os.makedirs(DL_DIR, exist_ok=True)
+os.makedirs(DL_DIR, exist_ok=True)
 
 ADMIN_USER = "admin"
 ADMIN_PASS = "nexa1234"
