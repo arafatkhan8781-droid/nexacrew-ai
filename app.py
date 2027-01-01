@@ -1824,6 +1824,14 @@ os.makedirs("plugins", exist_ok=True)
 try:
     init_db()
     _c = sqlite3.connect(DB_FILE, timeout=30)
+    
+    _c.execute("CREATE TABLE IF NOT EXISTS custom_bots (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, role_prompt TEXT, created_at TEXT)")
+    _c.execute("CREATE TABLE IF NOT EXISTS schedules (id INTEGER PRIMARY KEY AUTOINCREMENT, prompt TEXT, run_time TEXT, last_run TEXT)")
+    _c.execute("CREATE TABLE IF NOT EXISTS memories (id INTEGER PRIMARY KEY AUTOINCREMENT, fact TEXT)")
+    _c.execute("CREATE TABLE IF NOT EXISTS connected_apps (id INTEGER PRIMARY KEY AUTOINCREMENT, app_name TEXT UNIQUE, api_token TEXT, endpoint_url TEXT, extra_info TEXT)")
+    for _ap in ["YouTube", "TikTok", "Facebook", "Instagram", "Telegram", "WhatsApp", "Discord"]:
+        _c.execute("INSERT OR IGNORE INTO connected_apps (app_name, api_token, endpoint_url, extra_info) VALUES (?, '', '', '')", (_ap,))
+
     _c.execute("CREATE TABLE IF NOT EXISTS coupons (code TEXT PRIMARY KEY, status TEXT)")
     _c.execute("CREATE TABLE IF NOT EXISTS payment_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT, sender_num TEXT, trx_id TEXT UNIQUE, status TEXT, coupon_given TEXT, created_at TEXT)")
     _c.execute("CREATE TABLE IF NOT EXISTS verified_sms (trx_id TEXT PRIMARY KEY, amount TEXT, raw_msg TEXT)")
