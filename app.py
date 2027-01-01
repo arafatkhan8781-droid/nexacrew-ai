@@ -4,6 +4,11 @@ from datetime import datetime, timedelta
 from flask import Flask, request, session, redirect, render_template_string, abort, send_from_directory, jsonify
 
 app = Flask(__name__)
+import traceback
+@app.errorhandler(Exception)
+def handle_any_err(e):
+    return f"<pre style='background:#111;color:#f87171;padding:20px;font-size:13px;'>DEBUG ERROR:\n{traceback.format_exc()}</pre>", 500
+
 app.secret_key = os.environ.get("SECRET_KEY", "nexacrew_super_secret_2027")
 app.secret_key = "b59dba20198378ca2cf68e0493ed2b6035f5e8ad482ecd3d9472349d95b96110"
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', PERMANENT_SESSION_LIFETIME=timedelta(days=30))
@@ -1813,6 +1818,22 @@ def change_password():
     return redirect("/")
 
 init_db()
+
+os.makedirs(DL_DIR, exist_ok=True)
+os.makedirs("plugins", exist_ok=True)
+try:
+    init_db()
+    _c = sqlite3.connect(DB_FILE, timeout=30)
+    _c.execute("CREATE TABLE IF NOT EXISTS coupons (code TEXT PRIMARY KEY, status TEXT)")
+    _c.execute("CREATE TABLE IF NOT EXISTS payment_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT, sender_num TEXT, trx_id TEXT UNIQUE, status TEXT, coupon_given TEXT, created_at TEXT)")
+    _c.execute("CREATE TABLE IF NOT EXISTS verified_sms (trx_id TEXT PRIMARY KEY, amount TEXT, raw_msg TEXT)")
+    _c.execute("INSERT OR IGNORE INTO settings VALUES ('daily_limit', '2')")
+    _c.execute("INSERT OR IGNORE INTO settings VALUES ('bkash_number', '01XXXXXXXXX')")
+    _c.commit()
+    _c.close()
+except Exception as _e:
+    print("Boot DB init:", _e)
+
 if __name__ == "__main__":
     print("NexaCrew AI Ultra-Premium V2.0 is LIVE! Open Chrome: http://127.0.0.1:5000")
     port = int(os.environ.get("PORT", 5000))
