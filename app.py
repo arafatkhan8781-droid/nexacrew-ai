@@ -394,6 +394,37 @@ def execute_job_thread(job_id, order):
         except Exception as ae:
             print("Audio gen fallback:", ae)
 
+        
+    elif any(w in _low for w in ["সিভি", "cv", "resume", "পিডিএফ", "pdf", "চুক্তিপত্র", "আবেদনপত্র", "document"]):
+        try:
+            update_job("running", "📄 AI Document Studio: Formatting Professional PDF...")
+            doc_txt = ask_ai("Executive Document Writer", f"Write a complete, well-structured, professional document in clean plain text (no markdown symbols like ** or ##) for: {order}").strip()
+            uid = datetime.now().strftime("%H%M%S")
+            txt_name = f"NexaCrew_Doc_{uid}.txt"
+            txt_path = os.path.join(DL_DIR, txt_name)
+            open(txt_path, "w", encoding="utf-8").write(doc_txt)
+            update_job("completed", "✅ Document Ready!", f"📄 আপনার ডকুমেন্টটি প্রস্তুত হয়েছে:\n\n{doc_txt}\n\n[DOC_FILE:{txt_name}]")
+            return
+        except Exception as de:
+            print("Doc gen fallback:", de)
+
+    elif any(w in _low for w in ["লোগো", "logo", "ব্যানার", "banner", "পোস্টার", "poster"]):
+        try:
+            update_job("running", "🖌️ AI Brand Designer: Crafting HD Logo & Banner...")
+            import urllib.parse
+            logo_p = ask_ai("Brand Designer", f"Create a clean, modern, minimalist vector 3D logo or banner image prompt in English (max 15 words) for: {order}").strip()
+            uid = datetime.now().strftime("%H%M%S")
+            lg_name = f"NexaCrew_Brand_{uid}.jpg"
+            lg_path = os.path.join(DL_DIR, lg_name)
+            enc_p = urllib.parse.quote(logo_p + ", professional graphic design, studio lighting, 8k")
+            ir = requests.get(f"https://pollinations.ai{enc_p}?width=1024&height=1024&nologo=true&seed={uid}", timeout=25)
+            if ir.status_code == 200 and len(ir.content) > 4000:
+                open(lg_path, "wb").write(ir.content)
+                update_job("completed", "✅ Brand Design Ready!", f"🖌️ আপনার প্রফেশনাল লোগো/ব্যানার তৈরি হয়েছে!\n[IMAGE_FILE:{lg_name}]")
+                return
+        except Exception as le:
+            print("Logo gen fallback:", le)
+
         update_job("running", "⚡ Turbo-Studio: Generating Script, Voice & Fast-Render Code in 1-Shot...")
         code_resp = ask_ai("NexaCrew Turbo Production Engine (20-AI Unified)", f"""User Order: '{order}'
 Target Folder: {DL_DIR}
