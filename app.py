@@ -1,3 +1,9 @@
+import os, shutil
+try:
+    import imageio_ffmpeg
+    os.environ["PATH"] += os.pathsep + os.path.dirname(imageio_ffmpeg.get_ffmpeg_exe())
+except Exception:
+    pass
 import zipfile
 import os, json, time, threading, subprocess, requests, re, sqlite3, hashlib, secrets, urllib.parse
 from datetime import datetime, timedelta

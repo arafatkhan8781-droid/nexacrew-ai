@@ -5,3 +5,4 @@ pillow
 pypdf
 yt-dlp
 gunicorn
+imageio-ffmpeg
